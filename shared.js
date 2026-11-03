@@ -687,26 +687,27 @@ async function handleSubmission(e) {
         const base64 = await toBase64(selectedFile);
         fill.style.width = '60%'; fill.textContent = 'Uploading...';
 
-        // ---- Send as FormData (works with Apps Script e.parameter) ----
-        const fd = new FormData();
-        fd.append('file', base64.split(',')[1]);
-        fd.append('fileName', selectedFile.name);
-        fd.append('contentType', selectedFile.type);
-        fd.append('assignmentId', assignmentId);
-        fd.append('studentName', student.name);
-        fd.append('studentClass', student.class);
-        fd.append('studentSemester', student.semester);
-        fd.append('comments', comments || '');
-
-        // no-cors = fire-and-forget. We cannot read the JSON reply,
-        // but the request DOES reach Apps Script.
+        // ---- Send as raw JSON body (Content-Type: text/plain keeps it a
+        //      "simple request" — no CORS preflight — while the raw body
+        //      lands in e.postData.contents on Apps Script, which has no
+        //      per-field size limit like e.parameter does). ----
         await fetch(APPS_SCRIPT_URL, {
             method: 'POST',
             mode: 'no-cors',
-            body: fd
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+                file: base64.split(',')[1],
+                fileName: selectedFile.name,
+                contentType: selectedFile.type,
+                assignmentId: assignmentId,
+                studentName: student.name,
+                studentClass: student.class,
+                studentSemester: student.semester,
+                comments: comments || ''
+            })
         });
 
-        // ---- Save a submission record in Firestore (admin dashboard uses this) ----
+        // ---- Save a submission record in Firestore (admin dashboard reads this) ----
         try {
             await db.collection('submissions').add({
                 assignmentId,
