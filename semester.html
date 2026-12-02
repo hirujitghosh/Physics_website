@@ -85,6 +85,8 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;line-height:1.6;col
 .detail-item .value.present{color:#27ae60}
 .detail-item .value.absent{color:#e74c3c}
 .modal-actions{display:flex;justify-content:flex-end;margin-top:20px}
+.detail-item .value.late{color:#f39c12}
+.error{grid-column:1/-1;text-align:center;padding:20px;color:#721c24;background:#f8d7da;border-radius:8px}
 @media(max-width:768px){
 .hamburger{display:flex}
 .nav-menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--primary-color);flex-direction:column;padding:1rem;gap:.5rem}
@@ -97,7 +99,7 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;line-height:1.6;col
 
 <nav class="navbar">
   <div class="nav-container">
-    <div class="logo"><i class="fas fa-atom"></i><span>Physics Learning Portal</span></div>
+    <div class="logo"><i class="fas fa-atom"></i><span>Physics Learning Space</span></div>
     <ul class="nav-menu" id="nav-menu">
       <li><a href="index.html">Home</a></li>
       <li><a href="index.html#classes" class="active">Classes</a></li>
@@ -162,19 +164,20 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;line-height:1.6;col
 
 <footer class="footer">
   <div class="footer-content">
-    <div class="footer-section"><h4>Physics Learning Portal</h4><p>Making physics accessible to everyone</p></div>
+    <div class="footer-section"><h4>Physics Learning Space</h4><p>Making physics accessible to everyone</p></div>
     <div class="footer-section"><h4>Quick Links</h4><ul>
       <li><a href="index.html">Home</a></li>
       <li><a href="index.html#classes">Classes</a></li>
       <li><a href="homework.html">Homework</a></li>
       <li><a href="attendance.html">Attendance</a></li>
+      <li><a href="feedback.html">Feedback</a></li>
     </ul></div>
     <div class="footer-section"><h4>Contact</h4>
       <p><i class="fas fa-envelope"></i> teacher@physicsportal.com</p>
       <p><i class="fas fa-phone"></i> +91 9876543210</p>
     </div>
   </div>
-  <div class="footer-bottom"><p>&copy; 2024 Physics Learning Portal. All rights reserved.</p></div>
+  <div class="footer-bottom"><p>&copy; 2024 Physics Learning Space. All rights reserved.</p></div>
 </footer>
 
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
