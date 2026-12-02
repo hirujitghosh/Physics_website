@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Panel - Physics Learning Portal</title>
+<title>Admin Panel - Physics Learning Space</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 <style>
 /* ==== BASE ==== */
@@ -163,6 +163,18 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:var(--li
 .fb-text-block strong{display:block;color:var(--primary-color);font-size:.85rem;margin-bottom:.25rem}
 .fb-text-block p{color:#444;font-size:.9rem;background:#f8f9fa;padding:.6rem .8rem;border-radius:6px;margin:0;line-height:1.5}
 
+/* ==== ATTENDANCE NOTE / TALLY ==== */
+.att-note{padding:.75rem 1rem;border-radius:var(--border-radius);margin-bottom:1rem;font-size:.95rem}
+.att-note.new{background:#cce5ff;color:#004085}
+.att-note.existing{background:#fff3cd;color:#856404}
+.attendance-tally{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.tally-chip{padding:.3rem .8rem;border-radius:20px;background:var(--light-bg);font-size:.9rem;font-weight:600}
+.tally-chip.present{background:#d4edda;color:#155724}
+.tally-chip.absent{background:#f8d7da;color:#721c24}
+.tally-chip.late{background:#fff3cd;color:#856404}
+.status-badge.late-sub{background:#f8d7da;color:#721c24;font-size:.75rem;margin-left:.4rem}
+.submission-link.muted{color:#888;cursor:default}
+
 /* ==== MODALS ==== */
 .modal{display:none;position:fixed;z-index:2000;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,.5);overflow-y:auto}
 .modal-content{background:#fff;margin:2rem auto;padding:2rem;border-radius:var(--border-radius);max-width:500px;position:relative;animation:slideDown .3s}
@@ -214,7 +226,7 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:var(--li
 <!-- ============ ADMIN NAV ============ -->
 <nav class="admin-nav">
   <div class="nav-container">
-    <div class="logo"><i class="fas fa-atom"></i><span>Physics Learning Portal - Admin</span></div>
+    <div class="logo"><i class="fas fa-atom"></i><span>Physics Learning Space - Admin</span></div>
     <div class="admin-user" id="adminUser"></div>
   </div>
 </nav>
@@ -368,10 +380,12 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:var(--li
           </div>
         </div>
         <div class="attendance-table-container" id="attendanceTableContainer" style="display:none;">
+          <div class="att-note" id="attendanceNote"></div>
           <table class="data-table">
             <thead><tr><th>Student Name</th><th>Status</th><th>Actions</th></tr></thead>
             <tbody id="attendanceList"></tbody>
           </table>
+          <div class="attendance-tally" id="attendanceTally"></div>
           <div class="table-actions">
             <button class="btn btn-primary" id="saveAttendance"><i class="fas fa-save"></i> Save Attendance</button>
             <button class="btn btn-secondary" id="markAllPresent">Mark All Present</button>
@@ -583,7 +597,7 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:var(--li
     <form id="gradeForm">
       <input type="hidden" id="gradeSubmissionId">
       <div class="form-group">
-        <label for="obtainedMarks">Marks Obtained</label>
+        <label for="obtainedMarks">Marks Obtained <span id="gradeTotalLabel" style="color:#888;font-weight:400"></span></label>
         <input type="number" id="obtainedMarks" min="0" step="0.5" required>
       </div>
       <div class="form-group">
